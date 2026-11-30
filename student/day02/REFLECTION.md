@@ -14,4 +14,4 @@ In Lab 03b my PySpark check gave 75 trips and SAR 1875.60. In the intentional_re
 
 ## What I corrected after discussion
 
-[Add a correction if needed, keeping your first answer.]
+No correction needed. My answer matched the class discussion.
