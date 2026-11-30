@@ -18,3 +18,12 @@ Day 1 (2026-11-29): Build a mini-lakehouse with Bronze / Silver / Gold layers on
 - Bronze row counts are not business counts; Silver must deduplicate by trip_id and normalize city.
 - Storage grows with every replay; this is accepted for auditability.
 - Scheduled compute adds startup time (0.25 h/day) and is only cheaper while daily work stays well below 23.25 hours.
+
+## Day 2 decision
+
+
+Day 2 (2026-11-30): Build Silver with one row per trip_id using MERGE, with a 3-day ingestion lookback for incremental runs. Run the dbt models in the same Spark session as the notebook.
+
+Reason and evidence: Silver stayed at 75 rows and SAR 1875.60 across late_batch, same_batch_retry and intentional_redelivery while Bronze grew to 150 receipts (outputs/day01_bronze_9xnq4c3n/reports/day02_silver.json); dbt phases matched 72, 72, 75, 75 (outputs/dbt_validation_oxrbpaut/reports/dbt_attempt.json).
+
+Consequences: retries are safe and Bronze history is kept, but a change arriving outside the lookback window needs the all-history reprocessing path.

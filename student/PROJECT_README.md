@@ -1,6 +1,6 @@
 # My Masar Mini-Lakehouse project
 
-**Student:** Yousef Al-Mutairi 
+**Student:** Yousef Al-Mutairi (يوسف المطيري)
 
 **Status: PENDING.** Complete the prompts with your own observations and evidence paths. This file is not a completed learner answer.
 
