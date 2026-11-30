@@ -6,11 +6,11 @@ Silver contains 75 trips after three late arrivals. If you deliver the same late
 
 ## My first answer
 
-No. Silver should stay at 75 trips, not 78. My pipeline uses trip_id as the business key and MERGEs on it, so when the same late file (SYN_LATE001-003) is delivered again the three trip_ids already exist with identical values: the rows are matched and updated, not inserted again. Bronze still records the new delivery as extra receipts, but the business trip count must not change.
+No, it should stay 75. My pipeline uses trip_id as the key, so if the same late trips come again they are already in Silver and they just get matched and updated, not added again. Bronze will have more rows because it saves every delivery, but the number of real trips does not change.
 
 ## Evidence from my run
 
-Lab 03b day02_silver.json: intentional_redelivery stage had bronze_receipts 150 but silver_rows 75 (same as late_batch with 147 receipts), same business digest 0d16e279. My PySpark check: 75 distinct trip_id, total fare SAR 1875.60. dbt late_replay phase: 75 rows, SAR 1875.60.
+In Lab 03b my PySpark check gave 75 trips and SAR 1875.60. In the intentional_redelivery step Bronze had 150 receipts but Silver still had 75 rows.
 
 ## What I corrected after discussion
 
