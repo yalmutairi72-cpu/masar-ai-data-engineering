@@ -29,8 +29,8 @@ Link your five notebooks. State the course code version and environment record. 
 
 | Stage | My observed result | Evidence path |
 |---|---|---|
-| Bronze | Fill from your run | Link your report |
-| Silver and dbt | Fill from your run | Link your report |
+| Bronze | 144 trip receipts but only 72 unique trips (the trips file came twice: base_001 and replay_002). Also 6 drivers and 216 GPS events. | [bronze.json](results/day01/day01_bronze_9xnq4c3n/reports/bronze.json) |
+| Silver and dbt | Silver has 75 trips with total fare SAR 1875.60 (72 + 3 late trips). Bronze grew to 150 receipts but replaying the late file did not change Silver. dbt passed with 72, 72, 75, 75 rows. | [day02_silver.json](results/day02/day01_bronze_9xnq4c3n/reports/day02_silver.json), [dbt_attempt.json](results/day02/dbt_validation_oxrbpaut/reports/dbt_attempt.json) |
 | Delta correction | Fill from your run | Link your report |
 | Streaming and quality | Fill from your run | Link your report |
 | AI/BI and final release | Fill from your run | Link your report |
