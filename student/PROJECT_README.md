@@ -15,7 +15,9 @@ Based on [the course repository](https://github.com/almiyead-rgb/masar-ai-data-e
 
 ## Business problem
 
-Describe why repeated deliveries, late trips and fare corrections can make transport reports disagree. Explain which outputs your project supplies.
+The transport data comes in as deliveries, not as clean trips. The same trips file can be delivered more than once, some trips arrive late, and a fare can be corrected later. If a report just counts rows, the numbers disagree. In my run Bronze had 144 receipts but only 72 real trips, and later 150 receipts for 75 trips.
+
+My project keeps every raw delivery in Bronze so nothing is lost, and builds a Silver table with one row per trip (trip_id) so retries and replays do not change the trip count or the total fare. Fare corrections (Day 3) and the final Gold and AI/BI outputs (Day 5) will be added as I finish those days.
 
 ## Architecture
 
@@ -23,7 +25,15 @@ Describe your source-to-Bronze-to-Silver-to-Gold path and the roles of Spark, De
 
 ## How to run
 
-Link your five notebooks. State the course code version and environment record. Explain how to restore the previous day's handoff before continuing in Colab.
+Notebooks (run each one in Google Colab, cells in order):
+
+- Day 1: [day01/STUDENT.ipynb](../day01/STUDENT.ipynb) — Bronze
+- Day 2: [day02/STUDENT.ipynb](../day02/STUDENT.ipynb) — Silver and dbt
+- Days 3–5: will be added after I finish them
+
+Course code version: course repository commit e5d3d69. Environment: Google Colab CPU runtime, runtime version 2026.07 (Python 3.12), Java 17, PySpark 3.5.8, delta-spark 3.3.3, dbt-core 1.9.8 with dbt-spark 1.9.1.
+
+To continue from the previous day: open the next day's notebook, set the runtime version to 2026.07, run the setup cell, then run the "Your saved project" cell and allow Google Drive. It restores the previous day from MyDrive/Masar_Project/dayNN_handoff.zip into a separate workspace, then you continue with the labs. At the end of each day the save cell creates a new handoff ZIP in Drive and a small GitHub bundle.
 
 ## My observed results
 
@@ -37,7 +47,13 @@ Link your five notebooks. State the course code version and environment record. 
 
 ## Five daily reflections
 
-Link the five files `student/day01/REFLECTION.md` through `student/day05/REFLECTION.md`. From this file inside `student/`, the relative paths are `day01/REFLECTION.md` through `day05/REFLECTION.md`. Keep your first answer, your own observed evidence and any later correction.
+- Day 1: [day01/REFLECTION.md](day01/REFLECTION.md)
+- Day 2: [day02/REFLECTION.md](day02/REFLECTION.md)
+- Day 3: to be added
+- Day 4: to be added
+- Day 5: to be added
+
+Each file keeps my first answer, the evidence from my own run, and any correction after the class discussion.
 
 ## Governance and limitations
 
