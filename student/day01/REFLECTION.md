@@ -14,4 +14,4 @@ In my Bronze cell I got bronze_trip_receipts = 144 and unique_trips = 72. When I
 
 ## What I corrected after discussion
 
-[Add a correction if needed, keeping your first answer.]
+No correction needed. My answer matched the class discussion.
