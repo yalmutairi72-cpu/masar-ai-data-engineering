@@ -27,3 +27,12 @@ Day 2 (2026-11-30): Build Silver with one row per trip_id using MERGE, with a 3-
 Reason and evidence: Silver stayed at 75 rows and SAR 1875.60 across late_batch, same_batch_retry and intentional_redelivery while Bronze grew to 150 receipts (outputs/day01_bronze_9xnq4c3n/reports/day02_silver.json); dbt phases matched 72, 72, 75, 75 (outputs/dbt_validation_oxrbpaut/reports/dbt_attempt.json).
 
 Consequences: retries are safe and Bronze history is kept, but a change arriving outside the lookback window needs the all-history reprocessing path.
+
+
+## Day 3 decision
+
+Day 3 (2026-12-01): Apply fare corrections with a revision-aware MERGE on trip_id and source_revision. Only a newer approved revision can change a trip; the same revision with a different payload is rejected. Maintenance (schema changes, compaction, delete and restore, vacuum) is tested on copies only.
+
+Reason and evidence: SYN_T0001 changed from 18.00 to 23.00 once and the total became SAR 1880.60 with 75 trips; replaying the correction and an older revision kept the same business digest (outputs/day01_bronze_9xnq4c3n/reports/day03_transactions.json).
+
+Consequences: corrections are safe to resend. The Delta version number keeps growing on every write, so business changes must be checked with the data, not the version number.

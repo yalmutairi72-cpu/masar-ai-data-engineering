@@ -17,7 +17,7 @@ Based on [the course repository](https://github.com/almiyead-rgb/masar-ai-data-e
 
 The transport data comes in as deliveries, not as clean trips. The same trips file can be delivered more than once, some trips arrive late, and a fare can be corrected later. If a report just counts rows, the numbers disagree. In my run Bronze had 144 receipts but only 72 real trips, and later 150 receipts for 75 trips.
 
-My project keeps every raw delivery in Bronze so nothing is lost, and builds a Silver table with one row per trip (trip_id) so retries and replays do not change the trip count or the total fare. Fare corrections (Day 3) and the final Gold and AI/BI outputs (Day 5) will be added as I finish those days.
+My project keeps every raw delivery in Bronze so nothing is lost, and builds a Silver table with one row per trip (trip_id) so retries and replays do not change the trip count or the total fare. Fare corrections are applied once using the source revision, so resending a correction does not change the total again (Day 3). The final Gold and AI/BI outputs (Day 5) will be added as I finish that day.
 
 ## Architecture
 
@@ -29,7 +29,8 @@ Notebooks (run each one in Google Colab, cells in order):
 
 - Day 1: [day01/STUDENT.ipynb](../day01/STUDENT.ipynb) — Bronze
 - Day 2: [day02/STUDENT.ipynb](../day02/STUDENT.ipynb) — Silver and dbt
-- Days 3–5: will be added after I finish them
+- Day 3: [day03/STUDENT.ipynb](../day03/STUDENT.ipynb) — Delta corrections and recovery
+- Days 4–5: will be added after I finish them
 
 Course code version: course repository commit e5d3d69. Environment: Google Colab CPU runtime, runtime version 2026.07 (Python 3.12), Java 17, PySpark 3.5.8, delta-spark 3.3.3, dbt-core 1.9.8 with dbt-spark 1.9.1.
 
@@ -41,7 +42,7 @@ To continue from the previous day: open the next day's notebook, set the runtime
 |---|---|---|
 | Bronze | 144 trip receipts but only 72 unique trips (the trips file came twice: base_001 and replay_002). Also 6 drivers and 216 GPS events. | [bronze.json](results/day01/day01_bronze_9xnq4c3n/reports/bronze.json) |
 | Silver and dbt | Silver has 75 trips with total fare SAR 1875.60 (72 + 3 late trips). Bronze grew to 150 receipts but replaying the late file did not change Silver. dbt passed with 72, 72, 75, 75 rows. | [day02_silver.json](results/day02/day01_bronze_9xnq4c3n/reports/day02_silver.json), [dbt_attempt.json](results/day02/dbt_validation_oxrbpaut/reports/dbt_attempt.json) |
-| Delta correction | Fill from your run | Link your report |
+| Delta correction | The approved correction changed SYN_T0001 from SAR 18.00 to 23.00. Still 75 trips, total SAR 1880.60. Sending the same correction again or an older revision did not change anything. | [day03_transactions.json](results/day03/day01_bronze_9xnq4c3n/reports/day03_transactions.json), [day03_maintenance_latest.json](results/day03/day01_bronze_9xnq4c3n/reports/day03_maintenance_latest.json) |
 | Streaming and quality | Fill from your run | Link your report |
 | AI/BI and final release | Fill from your run | Link your report |
 
@@ -49,7 +50,7 @@ To continue from the previous day: open the next day's notebook, set the runtime
 
 - Day 1: [day01/REFLECTION.md](day01/REFLECTION.md)
 - Day 2: [day02/REFLECTION.md](day02/REFLECTION.md)
-- Day 3: to be added
+- Day 3: [day03/REFLECTION.md](day03/REFLECTION.md)
 - Day 4: to be added
 - Day 5: to be added
 
