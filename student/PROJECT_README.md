@@ -21,7 +21,20 @@ My project keeps every raw delivery in Bronze so nothing is lost, and builds a S
 
 ## Architecture
 
-Describe your source-to-Bronze-to-Silver-to-Gold path and the roles of Spark, Delta, dbt, Kafka and Great Expectations. State where computation runs and where you keep the recovery copy.
+Source files (trips, drivers, GPS) and GPS events from Kafka go into Bronze, then Silver, then Gold:
+
+- Bronze: every delivery is appended as it arrived, with _batch_id and _source_file. Kafka messages are kept in a raw table, one row per message.
+- Silver: Spark types and cleans the data and keeps one row per trip_id. Late trips are merged in, corrections use a revision-aware MERGE, and GPS events are counted by distinct event_id.
+- Gold: aggregated data products for BI (Day 5, to be added).
+
+Roles of the tools:
+- Spark (PySpark): runs all the transformations and the streaming query.
+- Delta Lake: stores every layer as tables with history, MERGE, constraints and RESTORE.
+- dbt: runs the same Silver and mart logic as SQL models with tests and source freshness (Day 2).
+- Kafka: a local broker that delivers the GPS events; one checkpoint per topic (Day 4).
+- Great Expectations: the quality gate that blocks a bad candidate before it is promoted (Day 4).
+
+Everything runs on a Google Colab CPU runtime. The recovery copy is the daily handoff ZIP in my Google Drive (MyDrive/Masar_Project), and the code and evidence are in this GitHub repository.
 
 ## How to run
 
@@ -30,7 +43,8 @@ Notebooks (run each one in Google Colab, cells in order):
 - Day 1: [day01/STUDENT.ipynb](../day01/STUDENT.ipynb) — Bronze
 - Day 2: [day02/STUDENT.ipynb](../day02/STUDENT.ipynb) — Silver and dbt
 - Day 3: [day03/STUDENT.ipynb](../day03/STUDENT.ipynb) — Delta corrections and recovery
-- Days 4–5: will be added after I finish them
+- Day 4: [day04/STUDENT.ipynb](../day04/STUDENT.ipynb) — Kafka streaming and quality gate
+- Day 5: will be added after I finish it
 
 Course code version: course repository commit e5d3d69. Environment: Google Colab CPU runtime, runtime version 2026.07 (Python 3.12), Java 17, PySpark 3.5.8, delta-spark 3.3.3, dbt-core 1.9.8 with dbt-spark 1.9.1.
 
@@ -43,7 +57,7 @@ To continue from the previous day: open the next day's notebook, set the runtime
 | Bronze | 144 trip receipts but only 72 unique trips (the trips file came twice: base_001 and replay_002). Also 6 drivers and 216 GPS events. | [bronze.json](results/day01/day01_bronze_9xnq4c3n/reports/bronze.json) |
 | Silver and dbt | Silver has 75 trips with total fare SAR 1875.60 (72 + 3 late trips). Bronze grew to 150 receipts but replaying the late file did not change Silver. dbt passed with 72, 72, 75, 75 rows. | [day02_silver.json](results/day02/day01_bronze_9xnq4c3n/reports/day02_silver.json), [dbt_attempt.json](results/day02/dbt_validation_oxrbpaut/reports/dbt_attempt.json) |
 | Delta correction | The approved correction changed SYN_T0001 from SAR 18.00 to 23.00. Still 75 trips, total SAR 1880.60. Sending the same correction again or an older revision did not change anything. | [day03_transactions.json](results/day03/day01_bronze_9xnq4c3n/reports/day03_transactions.json), [day03_maintenance_latest.json](results/day03/day01_bronze_9xnq4c3n/reports/day03_maintenance_latest.json) |
-| Streaming and quality | Fill from your run | Link your report |
+| Streaming and quality | Kafka delivered 219 messages but only 217 distinct events (2 replays and 1 late event). The 82-row candidate failed the quality gate, 7 rows were quarantined with reasons and the clean 75 rows passed the recheck. | [day04_stream_latest.json](results/day04/day01_bronze_9xnq4c3n/reports/day04_stream_latest.json), [day04_quality_latest.json](results/day04/day01_bronze_9xnq4c3n/reports/day04_quality_latest.json) |
 | AI/BI and final release | Fill from your run | Link your report |
 
 ## Five daily reflections
@@ -51,7 +65,7 @@ To continue from the previous day: open the next day's notebook, set the runtime
 - Day 1: [day01/REFLECTION.md](day01/REFLECTION.md)
 - Day 2: [day02/REFLECTION.md](day02/REFLECTION.md)
 - Day 3: [day03/REFLECTION.md](day03/REFLECTION.md)
-- Day 4: to be added
+- Day 4: [day04/REFLECTION.md](day04/REFLECTION.md)
 - Day 5: to be added
 
 Each file keeps my first answer, the evidence from my own run, and any correction after the class discussion.
