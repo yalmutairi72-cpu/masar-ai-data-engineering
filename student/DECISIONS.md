@@ -36,3 +36,12 @@ Day 3 (2026-12-01): Apply fare corrections with a revision-aware MERGE on trip_i
 Reason and evidence: SYN_T0001 changed from 18.00 to 23.00 once and the total became SAR 1880.60 with 75 trips; replaying the correction and an older revision kept the same business digest (outputs/day01_bronze_9xnq4c3n/reports/day03_transactions.json).
 
 Consequences: corrections are safe to resend. The Delta version number keeps growing on every write, so business changes must be checked with the data, not the version number.
+
+
+## Day 4 decision
+
+Day 4 (2026-12-02): Count GPS events by distinct event_id, not by Kafka messages, and keep one checkpoint per topic. Put a Great Expectations quality gate before promotion: a failed candidate is blocked, bad rows go to quarantine with reason codes, and only a rechecked candidate is approved.
+
+Reason and evidence: 219 messages but 217 distinct events (outputs/day01_bronze_9xnq4c3n/reports/day04_stream_latest.json). The 82-row candidate failed, 7 rows were quarantined and the 75-row recheck passed (outputs/day01_bronze_9xnq4c3n/reports/day04_quality_latest.json).
+
+Consequences: replays do not inflate events and bad data never reaches the approved table, but a row with no trip_id can only be traced by its candidate row and raw JSON.
