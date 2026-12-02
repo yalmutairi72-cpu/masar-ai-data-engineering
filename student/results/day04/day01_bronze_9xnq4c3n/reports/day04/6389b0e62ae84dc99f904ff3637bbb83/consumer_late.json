@@ -1,0 +1,68 @@
+{
+  "business_event_digest": "9ef816903d7f1577b5fa33f55dca3fa3e2e0849501f351e53cee98658549db81",
+  "checkpoint": "checkpoints/day04/gps_6389b0e62ae84dc99f904ff3637bbb83",
+  "phase": "late",
+  "progress": [
+    {
+      "batchId": 4,
+      "durationMs": {
+        "addBatch": 1023,
+        "commitOffsets": 69,
+        "getBatch": 1,
+        "latestOffset": 26,
+        "queryPlanning": 49,
+        "triggerExecution": 1241,
+        "walCommit": 62
+      },
+      "id": "74231cad-89a6-4665-958f-514828c369dd",
+      "inputRowsPerSecond": 0.0,
+      "name": "masar_gps_6389b0e62ae84dc99f904ff3637bbb83",
+      "numInputRows": 1,
+      "processedRowsPerSecond": 0.8058017727639,
+      "runId": "b0318989-8406-4adf-a329-a0bc9e37f9a0",
+      "sink": {
+        "description": "DeltaSink[/content/masar-resume-day04-iv_mjgry/outputs/day01_bronze_9xnq4c3n/mini_lakehouse/bronze/gps_stream/6389b0e62ae84dc99f904ff3637bbb83]",
+        "numOutputRows": -1
+      },
+      "sources": [
+        {
+          "description": "KafkaV2[Subscribe[masar-day04-6389b0e62ae84dc99f904ff3637bbb83]]",
+          "endOffset": {
+            "masar-day04-6389b0e62ae84dc99f904ff3637bbb83": {
+              "0": 111,
+              "1": 108
+            }
+          },
+          "inputRowsPerSecond": 0.0,
+          "latestOffset": {
+            "masar-day04-6389b0e62ae84dc99f904ff3637bbb83": {
+              "0": 111,
+              "1": 108
+            }
+          },
+          "metrics": {
+            "avgOffsetsBehindLatest": "0.0",
+            "maxOffsetsBehindLatest": "0",
+            "minOffsetsBehindLatest": "0"
+          },
+          "numInputRows": 1,
+          "processedRowsPerSecond": 0.8058017727639,
+          "startOffset": {
+            "masar-day04-6389b0e62ae84dc99f904ff3637bbb83": {
+              "0": 110,
+              "1": 108
+            }
+          }
+        }
+      ],
+      "stateOperators": [],
+      "timestamp": "2026-12-02T16:25:49.760Z"
+    }
+  ],
+  "query_id": "74231cad-89a6-4665-958f-514828c369dd",
+  "query_run_id": "b0318989-8406-4adf-a329-a0bc9e37f9a0",
+  "target": "mini_lakehouse/bronze/gps_stream/6389b0e62ae84dc99f904ff3637bbb83",
+  "transport_rows": 219,
+  "unique_event_ids": 217,
+  "unique_transport_keys": 219
+}
