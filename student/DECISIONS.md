@@ -45,3 +45,12 @@ Day 4 (2026-12-02): Count GPS events by distinct event_id, not by Kafka messages
 Reason and evidence: 219 messages but 217 distinct events (outputs/day01_bronze_9xnq4c3n/reports/day04_stream_latest.json). The 82-row candidate failed, 7 rows were quarantined and the 75-row recheck passed (outputs/day01_bronze_9xnq4c3n/reports/day04_quality_latest.json).
 
 Consequences: replays do not inflate events and bad data never reaches the approved table, but a row with no trip_id can only be traced by its candidate row and raw JSON.
+
+
+## Day 5 decision
+
+Day 5 (2026-12-03): Serve the data as one validated release of eight products (Gold, BI star schema and AI features/labels), each with a contract, grain and key. A failed candidate never replaces the last good release. AI features use only data available before the cutoff, and future labels stay NULL with UNOBSERVED status.
+
+Reason and evidence: the BI totals reconcile to 75 trips and SAR 1880.60, events are aggregated before the join, and the injected failure kept the previous release (outputs/day01_bronze_9xnq4c3n/reports/day05_serving_latest.json, outputs/day01_bronze_9xnq4c3n/reports/day05_recovery.json).
+
+Consequences: BI and AI consumers get consistent numbers and no future leakage, but the AI part has only 3 feature rows, which is not enough to train or evaluate a model.
