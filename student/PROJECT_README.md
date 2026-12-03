@@ -1,6 +1,6 @@
 # My Masar Mini-Lakehouse project
 
-**Student:** Yousef Al-Mutairi 
+**Student:** Yousef Abdullah Al-Mutairi 
 
 ## Course credit
 
@@ -85,4 +85,4 @@ Repository URL: https://github.com/yalmutairi72-cpu/masar-ai-data-engineering
 
 Branch: main
 
-Commit SHA: f714e3a66f766110dc894408b4bb1e86bc681fe0 (all five days of notebooks, notes and evidence are included up to this commit; the only later change is adding this line).
+Commit SHA: 328f2aa92e681decafee8f081a9aa41ad8ae11c6 (all five days of notebooks, notes and evidence are included up to this commit; the only later change is updating my name and this line in this file).
