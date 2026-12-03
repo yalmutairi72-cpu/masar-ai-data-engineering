@@ -1,6 +1,6 @@
 ## My project submission
 
-**Student:** Yousef Al-Mutairi
+**Student:** Yousef Abdullah Al-Mutairi
 
 My completed project write-up is in [student/PROJECT_README.md](student/PROJECT_README.md). It covers the business problem, architecture, how to run the five notebooks, my observed results, the five daily reflections and the governance and limitations.
 
