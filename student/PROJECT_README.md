@@ -85,4 +85,4 @@ Repository URL: https://github.com/yalmutairi72-cpu/masar-ai-data-engineering
 
 Branch: main
 
-Commit SHA: copy the final commit ID.
+Commit SHA: f714e3a66f766110dc894408b4bb1e86bc681fe0 (all five days of notebooks, notes and evidence are included up to this commit; the only later change is adding this line).
